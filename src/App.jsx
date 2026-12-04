@@ -3,10 +3,15 @@ import './App.css'
 import Templates from './components/Templates'
 
 function App() {
+//component to display
+const [page, setPage] = useState("templates");
+const [routine, setRoutine] = useState(null);
+const [log, setLog] = useState({}); // will need to pass the routine item as an object here.
 
   return (
     <>
-      <Templates></Templates>
+      {page === "templates" && <Templates/>}
+      {page === "dailyRoutine" && <DailyRoutine/>}
     </>
   )
 }
