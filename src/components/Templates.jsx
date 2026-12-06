@@ -49,7 +49,9 @@ export default function Templates(){
                 <h3 className="routine-heading">{routine.name}</h3>
                 <ul className="routine-steps">
                     {routine.steps.map((step) => ( //nested map >:D
-                        <li key={step.id}>{step.text} {step.duration}m</li>
+                        <li key={step.id}>{step.text} 
+                        <span className="duration">{step.duration}m</span>
+                        </li>
                     ))}
                 </ul>
                 </div>
