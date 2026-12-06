@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Templates from './components/Templates'
+import DailyRoutine from './components/DailyRoutine';
 
 function App() {
 //component to display
