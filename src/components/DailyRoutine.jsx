@@ -1,3 +1,3 @@
-export default function DailyRoutine(){
-    
+export default function DailyRoutine({routine}){
+    console.log(routine);
 }

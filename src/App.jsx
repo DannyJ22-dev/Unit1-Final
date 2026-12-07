@@ -9,10 +9,15 @@ const [page, setPage] = useState("templates");
 const [routine, setRoutine] = useState(null);
 const [log, setLog] = useState({}); // will need to pass the routine item as an object here.
 
+function handleSelectRoutine(selectedRoutine){
+  setRoutine(selectedRoutine);
+  setPage("dailyRoutine");
+}
+
   return (
     <>
-      {page === "templates" && <Templates/>}
-      {page === "dailyRoutine" && <DailyRoutine/>}
+      {page === "templates" && <Templates onSelectRoutine={handleSelectRoutine}/>}
+      {page === "dailyRoutine" && <DailyRoutine routine={routine}/>}
     </>
   )
 }

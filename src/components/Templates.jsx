@@ -1,4 +1,4 @@
-export default function Templates(){
+export default function Templates({onSelectRoutine}){
     //js data for different templates.
     const routineData = [
         {
@@ -47,7 +47,10 @@ export default function Templates(){
             {routineData.map((routine) => (
                 <div className="routine" key={routine.id}>
                 <h3 className="routine-heading">{routine.name}</h3>
-                <ul className="routine-steps">
+                <ul 
+                    className="routine-steps"
+                    onClick={() => onSelectRoutine(routine)}
+                >
                     {routine.steps.map((step) => ( //nested map >:D
                         <li key={step.id}>{step.text} 
                         <span className="duration">{step.duration}m</span>
