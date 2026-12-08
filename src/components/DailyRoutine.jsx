@@ -1,19 +1,30 @@
+import { useState } from "react";
+
 export default function DailyRoutine({routine}){
     console.log(routine);
+    const [checked, setChecked] = useState([]);
+
+    function logStep(stepId){
+        //toggle checked and unchecked.
+        if (checked.includes(stepId)){
+            setChecked(checked.filter((i) => i !== stepId));
+        } else {
+            setChecked([...checked, stepId]);
+        }
+    }
     return(
-        <>
+        <section className="daily-routine">
             <h2>{routine.name}</h2>
             <div className="routine">
-                <ul className="checklist">
+                <ul className="routine-steps">
                     {routine.steps.map((step) => ( //nested map >:D
-                        <li key={step.id}>{step.text} 
-                        <span className="duration">{step.duration}m</span>
+                        <li key={step.id} className={checked.includes(step.id) ? "done" : ""} onClick={() => logStep(step.id)}>
+                            {step.text} 
+                            <span className="duration">{step.duration}m</span>
                         </li>
                     ))}
-
                 </ul>
-
             </div>
-        </>
+        </section>
     )
 }
