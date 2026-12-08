@@ -1,9 +1,12 @@
 import { useState } from "react";
 
 export default function DailyRoutine({routine}){
-    console.log(routine);
     const [checked, setChecked] = useState([]);
-
+    if (checked.length >= routine.steps.length){
+        return(
+            <h2>Routine Finished!</h2>
+        )
+    }
     function logStep(stepId){
         //toggle checked and unchecked.
         if (checked.includes(stepId)){
@@ -25,6 +28,7 @@ export default function DailyRoutine({routine}){
                     ))}
                 </ul>
             </div>
+            <h3>{checked.length} of {routine.steps.length} steps completed</h3>
         </section>
     )
 }
