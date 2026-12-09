@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function DailyRoutine({routine}){
+export default function DailyRoutine({routine, setRoutine}){
     //state vars 
     const [checked, setChecked] = useState([]); //when presenting, explain techincal challenges of wanting this to be a boolean logically, but actually needed to be an array.
     const [editMode, setEditMode] = useState(false);
@@ -19,10 +19,31 @@ export default function DailyRoutine({routine}){
             setChecked([...checked, stepId]);
         }
     }
+    function deleteStep(idToDelete){
+        setRoutine({
+            ...routine,
+            steps: routine.steps.filter((step) => step.id !== idToDelete),
+        });
+    }
+    function addStep(id){
+        setRoutine({
+            ...routine,
+            steps: [...routine.steps, { id: 99, text: "", duration: 5 }],
+        });
+    }
     if (editMode){
         return(
             <section>
-                <p>editing</p>
+                <h2>Edit Mode</h2>
+                <ul>
+                    {routine.steps.map((step) => (
+                        <li key={step.id}>
+                            <input value={step.text} onChange={(event) => editText(step.id, event.target.value)}/>
+                            <button onClick={() => deleteStep(step.id)}>Delete</button>
+                        </li>
+                    ))}
+                </ul>
+                <button onClick={addStep}>Add step</button>
                 <button className="done-button" onClick={() => setEditMode(false)}>done</button>
             </section>
         )

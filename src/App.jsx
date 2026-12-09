@@ -16,7 +16,7 @@ function handleSelectRoutine(selectedRoutine){
   return (
     <>
       {page === "templates" && <Templates onSelectRoutine={handleSelectRoutine}/>}
-      {page === "dailyRoutine" && <DailyRoutine routine={routine}/>}
+      {page === "dailyRoutine" && <DailyRoutine routine={routine} setRoutine={setRoutine}/>}
     </>
   )
 }
