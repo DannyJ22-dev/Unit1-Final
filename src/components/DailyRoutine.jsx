@@ -19,12 +19,20 @@ export default function DailyRoutine({routine}){
             setChecked([...checked, stepId]);
         }
     }
+    if (editMode){
+        return(
+            <section>
+                <p>editing</p>
+                <button className="done-button" onClick={() => setEditMode(false)}>done</button>
+            </section>
+        )
+    }
     return(
         <section className="daily-routine">
             <h2>{routine.name}</h2>
             <div className="routine">
                 <ul className="routine-steps">
-                    {routine.steps.map((step) => ( //nested map >:D
+                    {routine.steps.map((step) => ( 
                         <li key={step.id} className={checked.includes(step.id) ? "done" : ""} onClick={() => logStep(step.id)}>
                             {step.text} 
                             <span className="duration">{step.duration}m</span>
@@ -33,7 +41,7 @@ export default function DailyRoutine({routine}){
                 </ul>
             </div>
             <h3>{checked.length} of {routine.steps.length} steps completed</h3>
-            <button className="edit-button" onClick={setEditMode(true)}>Edit</button>
+            <button className="edit-button" onClick={() => setEditMode(true)}>Edit</button>
         </section>
     )
 }
