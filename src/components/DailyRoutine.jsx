@@ -1,7 +1,11 @@
 import { useState } from "react";
 
 export default function DailyRoutine({routine}){
-    const [checked, setChecked] = useState([]);
+    //state vars 
+    const [checked, setChecked] = useState([]); //when presenting, explain techincal challenges of wanting this to be a boolean logically, but actually needed to be an array.
+    const [editMode, setEditMode] = useState(false);
+
+    console.log("editMode: " + editMode);
     if (checked.length >= routine.steps.length){
         return(
             <h2>Routine Finished!</h2>
@@ -29,6 +33,7 @@ export default function DailyRoutine({routine}){
                 </ul>
             </div>
             <h3>{checked.length} of {routine.steps.length} steps completed</h3>
+            <button className="edit-button" onClick={setEditMode(true)}>Edit</button>
         </section>
     )
 }
