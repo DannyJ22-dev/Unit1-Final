@@ -15,8 +15,10 @@ function handleSelectRoutine(selectedRoutine){
 
   return (
     <>
+      <header>Morning Momentum</header>
       {page === "templates" && <Templates onSelectRoutine={handleSelectRoutine}/>}
       {page === "dailyRoutine" && <DailyRoutine routine={routine} setRoutine={setRoutine}/>}
+      <footer>©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final"></a></footer>
     </>
   )
 }
