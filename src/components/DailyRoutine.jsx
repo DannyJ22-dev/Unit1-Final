@@ -6,8 +6,8 @@ export default function DailyRoutine({routine, setRoutine}){
     const [editMode, setEditMode] = useState(false);
 
     function logStep(idToLog){
-        //toggle checked and unchecked.
-        if (checked.includes(stepId)){
+        //toggle checked and unchecked. 
+        if (checked.includes(idToLog)){
             setChecked(checked.filter((i) => i !== idToLog));
         } else {
             setChecked([...checked, idToLog]);
@@ -15,7 +15,7 @@ export default function DailyRoutine({routine, setRoutine}){
     }
     function deleteStep(idToDelete){
         setRoutine({ // calling the setter
-            ...routine, //... creates a new array
+            ...routine, //... creates a new copy of the array. This is needed for react to realize the routine variable has been changed. Updating the existing array/object is not enough.
             steps: routine.steps.filter((step) => step.id !== idToDelete),
         });
     }
@@ -50,10 +50,10 @@ export default function DailyRoutine({routine, setRoutine}){
         )
     }
     // this routine finished check needed to go here, otherwise it would trigger during edit mode.
-    if (checked.length >= routine.steps.length){
-        return(
-            <h2>Routine Finished!</h2>
-        )
+    const doneCount = routine.steps.filter((step) => checked.includes(step.id)).length;
+    const allDone = routine.steps.length > 0 && doneCount === routine.steps.length;
+    if (allDone) {
+        return <h2>Routine Finished!</h2>;
     }
     return(
         <section className="daily-routine">
