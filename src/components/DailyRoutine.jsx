@@ -5,30 +5,31 @@ export default function DailyRoutine({routine, setRoutine}){
     const [checked, setChecked] = useState([]); //when presenting, explain techincal challenges of wanting this to be a boolean logically, but actually needed to be an array.
     const [editMode, setEditMode] = useState(false);
 
-    console.log("editMode: " + editMode);
-    if (checked.length >= routine.steps.length){
-        return(
-            <h2>Routine Finished!</h2>
-        )
-    }
-    function logStep(stepId){
+    function logStep(idToLog){
         //toggle checked and unchecked.
         if (checked.includes(stepId)){
-            setChecked(checked.filter((i) => i !== stepId));
+            setChecked(checked.filter((i) => i !== idToLog));
         } else {
-            setChecked([...checked, stepId]);
+            setChecked([...checked, idToLog]);
         }
     }
     function deleteStep(idToDelete){
-        setRoutine({
-            ...routine,
+        setRoutine({ // calling the setter
+            ...routine, //... creates a new array
             steps: routine.steps.filter((step) => step.id !== idToDelete),
         });
     }
     function addStep(id){
         setRoutine({
+            ...routine,                     //Date.now() gives a unique ID
+            steps: [...routine.steps, { id: Date.now(), text: "", duration: 5 }],
+        });
+    }
+    function editText(idToEdit, newText) {
+        setRoutine({
             ...routine,
-            steps: [...routine.steps, { id: 99, text: "", duration: 5 }],
+            steps: routine.steps.map((step) => step.id === idToEdit ? { ...step, text: newText } : step
+            ), 
         });
     }
     if (editMode){
@@ -46,6 +47,12 @@ export default function DailyRoutine({routine, setRoutine}){
                 <button onClick={addStep}>Add step</button>
                 <button className="done-button" onClick={() => setEditMode(false)}>done</button>
             </section>
+        )
+    }
+    // this routine finished check needed to go here, otherwise it would trigger during edit mode.
+    if (checked.length >= routine.steps.length){
+        return(
+            <h2>Routine Finished!</h2>
         )
     }
     return(
