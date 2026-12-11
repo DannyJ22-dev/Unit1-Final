@@ -32,6 +32,16 @@ export default function DailyRoutine({routine, setRoutine}){
             ), 
         });
     }
+    function validateStep(step){
+        if (step.text.trim() === "") {
+            return("Field cant be empty");
+        }
+        if (step.duration < 1 || step.duration > 180){
+            return("Number too high or too low");
+        }
+        return("");
+    }
+    const hasError = routine.steps.some((step) => validateStep(step) !== "");
     if (editMode){
         return(
             <section>
@@ -44,11 +54,12 @@ export default function DailyRoutine({routine, setRoutine}){
                             onChange={(event) => editText(step.id, "duration", event.target.value)}
                             />
                             <button onClick={() => deleteStep(step.id)}>Delete</button>
+                            {validateStep(step) && <p className="error">{validateStep(step)}</p>}
                         </li>
                     ))}
                 </ul>
                 <button onClick={addStep}>Add step</button>
-                <button className="done-button" onClick={() => setEditMode(false)}>done</button>
+                <button className="done-button" disabled={hasError} onClick={() => setEditMode(false)}>done</button>
             </section>
         )
     }
