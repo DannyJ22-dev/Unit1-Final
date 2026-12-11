@@ -42,7 +42,8 @@ export default function Templates({onSelectRoutine}){
 
     return(
         <section className="templates">
-            <h2>Choose your starting point</h2>
+            <h2>Mornings are important, so start your day out right.</h2>
+            <h2>Choose your routine and edit it to your liking.</h2>
             <div className="layout">
             {routineData.map((routine) => (
                 <div className="routine" key={routine.id}>

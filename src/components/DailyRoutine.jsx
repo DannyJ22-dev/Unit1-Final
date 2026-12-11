@@ -19,16 +19,16 @@ export default function DailyRoutine({routine, setRoutine}){
             steps: routine.steps.filter((step) => step.id !== idToDelete),
         });
     }
-    function addStep(id){
+    function addStep(){
         setRoutine({
             ...routine,                     //Date.now() gives a unique ID
             steps: [...routine.steps, { id: Date.now(), text: "", duration: 5 }],
         });
     }
-    function editText(idToEdit, newText) {
+    function editText(idToEdit, txtField, newText) {
         setRoutine({
             ...routine,
-            steps: routine.steps.map((step) => step.id === idToEdit ? { ...step, text: newText } : step
+            steps: routine.steps.map((step) => step.id === idToEdit ? { ...step, [txtField]: newText } : step
             ), 
         });
     }
@@ -39,7 +39,10 @@ export default function DailyRoutine({routine, setRoutine}){
                 <ul>
                     {routine.steps.map((step) => (
                         <li key={step.id}>
-                            <input value={step.text} onChange={(event) => editText(step.id, event.target.value)}/>
+                            <input value={step.text} onChange={(event) => editText(step.id, "text", event.target.value)}/>
+                            <input type="number" min="1" max="180" value={step.duration}
+                            onChange={(event) => editText(step.id, "duration", event.target.value)}
+                            />
                             <button onClick={() => deleteStep(step.id)}>Delete</button>
                         </li>
                     ))}
@@ -68,7 +71,7 @@ export default function DailyRoutine({routine, setRoutine}){
                     ))}
                 </ul>
             </div>
-            <h3>{checked.length} of {routine.steps.length} steps completed</h3>
+            <h3>{doneCount} of {routine.steps.length} steps completed</h3>
             <button className="edit-button" onClick={() => setEditMode(true)}>Edit</button>
         </section>
     )
