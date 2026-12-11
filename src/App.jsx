@@ -1,24 +1,43 @@
 import { useState } from 'react'
+import { Route, Routes, NavLink, useNavigate } from 'react-router';
 import './App.css'
 import Templates from './components/Templates'
 import DailyRoutine from './components/DailyRoutine';
 
+
 function App() {
 //component to display
-const [page, setPage] = useState("templates");
+//const [page, setPage] = useState("templates"); old page swapping code
 const [routine, setRoutine] = useState(null);
+const navigate = useNavigate;
 
 function handleSelectRoutine(selectedRoutine){
   setRoutine(selectedRoutine);
-  setPage("dailyRoutine");
+  <NavLink to="/"/>
 }
+//still need to add about page
 
   return (
     <>
-      <header>Morning Momentum</header>
-      {page === "templates" && <Templates onSelectRoutine={handleSelectRoutine}/>}
-      {page === "dailyRoutine" && <DailyRoutine routine={routine} setRoutine={setRoutine}/>}
-      <footer>©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final"></a></footer>
+      <header>
+        <h2>Morning Momentum</h2>
+        <nav>
+          <NavLink to="/">Templates</NavLink>
+          <NavLink to="/routine">My Routine</NavLink>
+          <NavLink to="/about">About</NavLink> 
+        </nav>
+      </header>
+
+      <main>
+        <Routes>
+          <Route path="/" element={<Templates onSelectRoutine={handleSelectRoutine} />} />
+          <Route path="/routine" element={<DailyRoutine routine={routine} setRoutine={setRoutine} />} />
+        </Routes>
+      </main>
+
+      <footer>
+        ©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final"></a>
+      </footer>
     </>
   )
 }

@@ -51,7 +51,7 @@ export default function DailyRoutine({routine, setRoutine}){
                         <li key={step.id}>
                             <input value={step.text} onChange={(event) => editText(step.id, "text", event.target.value)}/>
                             <input type="number" min="1" max="180" value={step.duration}
-                            onChange={(event) => editText(step.id, "duration", event.target.value)}
+                            onChange={(event) => editText(step.id, "duration", Number(event.target.value))}
                             />
                             <button onClick={() => deleteStep(step.id)}>Delete</button>
                             {validateStep(step) && <p className="error">{validateStep(step)}</p>}
