@@ -58,7 +58,6 @@ export default function Templates({onSelectRoutine}){
                 </div>
             ))}    
             </div>
-            <footer></footer>
         </section>
     )
 }

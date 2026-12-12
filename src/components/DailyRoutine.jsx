@@ -70,7 +70,7 @@ export default function DailyRoutine({routine, setRoutine}){
     const doneCount = routine.steps.filter((step) => checked.includes(step.id)).length;
     const allDone = routine.steps.length > 0 && doneCount === routine.steps.length;
     if (allDone) {
-        return <h2>Routine Finished!</h2>;
+        return <h2 className="finished">Routine Finished!</h2>;
     }
     return(
         <section className="daily-routine">
