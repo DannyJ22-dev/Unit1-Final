@@ -47,13 +47,13 @@ export default function DailyRoutine({routine, setRoutine}){
     const hasError = routine.steps.some((step) => validateStep(step) !== "");
     if (editMode){
         return(
-            <section>
+            <section className="daily-routine">
                 <h2>Edit Mode</h2>
-                <ul>
+                <ul className="edit-mode">
                     {routine.steps.map((step) => (
                         <li key={step.id}>
-                            <input value={step.text} onChange={(event) => editText(step.id, "text", event.target.value)}/>
-                            <input type="number" min="1" max="180" value={step.duration}
+                            <input className="edit-text" value={step.text} onChange={(event) => editText(step.id, "text", event.target.value)}/>
+                            <input className="edit-duration" type="number" min="1" max="180" value={step.duration}
                             onChange={(event) => editText(step.id, "duration", Number(event.target.value))}
                             />
                             <button onClick={() => deleteStep(step.id)}>Delete</button>
@@ -69,9 +69,9 @@ export default function DailyRoutine({routine, setRoutine}){
     // this routine finished check needed to go here, otherwise it would trigger during edit mode.
     const doneCount = routine.steps.filter((step) => checked.includes(step.id)).length;
     const allDone = routine.steps.length > 0 && doneCount === routine.steps.length;
-    if (allDone) {
-        return <h2 className="finished">Routine Finished!</h2>;
-    }
+    //if (allDone) {
+      //  return <h2 className="finished">Routine Finished!</h2>;
+    //}
     return(
         <section className="daily-routine">
             <h2>{routine.name}</h2>

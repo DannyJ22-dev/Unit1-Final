@@ -1,4 +1,4 @@
-/* set color variables here */
+
 :root {
   --page-bg: #f3f0e8;
   --card-bg: #b0b9a8;
@@ -8,19 +8,11 @@
   --header-text: #606c5a;     
   --accent: #c09e85;
   --header-bg: #dfcaba;
+}
+#root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-@media (max-width: 900px) {
-  .layout { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 600px) {
-  .layout { grid-template-columns: 1fr; }
-  header { flex-direction: column; gap: 12px; }
-  nav { gap: 16px; }
 }
 
 * {
@@ -69,6 +61,7 @@ h2 {
 navlink {
   color: var(--header-text)
 }
+
 nav {
   display: flex;
   gap: 24px;
@@ -97,10 +90,6 @@ nav a.active {
   grid-template-columns: repeat(4, 1fr);
   display: grid;
   gap: 32px;
-}
-
-.routine-heading {
-
 }
 
 .daily-routine {
@@ -152,6 +141,61 @@ nav a.active {
   justify-content: center;
 }
 
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.edit-mode {
+  list-style: none;
+  padding: 20px;
+  margin: 0 0 16px;
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.edit-mode li {
+  display: flex;
+  flex-wrap: wrap;      
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--page-bg);
+}
+
+.edit-text { 
+  flex: 1; min-width: 120px; 
+}
+
+.edit-duration { 
+  width: 70px; 
+}
+
+.edit-mode input {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--card-bg);
+  border-radius: 6px;
+}
+
+.edit-mode .error {
+  flex-basis: 100%;     
+  margin: 0;
+}
+
 .routine-steps li.done::before {
   content: "✓";
   color: var(--page-bg);
@@ -174,4 +218,14 @@ nav a.active {
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .layout { grid-template-columns: 1fr; }
+  header { flex-direction: column; gap: 12px; }
+  nav { gap: 16px; }
 }
