@@ -30,8 +30,9 @@ function handleSelectRoutine(selectedRoutine){
 
       <main>
         <Routes>
-          <Route path="/" element={<Templates onSelectRoutine={handleSelectRoutine} />} />
-          <Route path="/routine" element={<DailyRoutine routine={routine} setRoutine={setRoutine} />} />
+          <Route path="/" element={<Templates onSelectRoutine={handleSelectRoutine}/>}/>
+          <Route path="/routine" element={<DailyRoutine routine={routine} setRoutine={setRoutine}/>}/>
+          <Route path="/about" element={<About/>}/>
         </Routes>
       </main>
 
