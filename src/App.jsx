@@ -37,7 +37,7 @@ function handleSelectRoutine(selectedRoutine){
       </main>
 
       <footer>
-        ©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final" target="blank">Link to github</a>
+        ©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final" target="_blank">Link to github</a>
       </footer>
     </>
   )

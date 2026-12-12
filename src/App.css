@@ -147,7 +147,7 @@ button {
   border: none;
   border-radius: 8px;
   background: var(--accent);
-  color: var(--text);
+  color: var(--page-bg);
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -211,8 +211,11 @@ button:hover:not(:disabled) {
 }
 
 .finished {
+  color: var(--text);
+  font: inherit;
+  font-weight: bold;
   animation: fade-in 0.8s ease;
-  padding: 20px;
+  padding: 10px;
 }
 
 @keyframes fade-in {

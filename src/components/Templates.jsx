@@ -1,3 +1,5 @@
+import RoutineCard from "./RoutineCard"
+
 export default function Templates({onSelectRoutine}){
     //js data for different templates.
     const routineData = [
@@ -38,25 +40,15 @@ export default function Templates({onSelectRoutine}){
                 {id: 403, text: "", duration: 0},
             ],
         }
-    ] //now to figure out how to map this 0_o
-
+    ] 
     return(
         <section className="templates">
             <h2>Mornings are important, so start your day out right.</h2>
             <h2>Choose your routine and edit it to your liking.</h2>
             <div className="layout">
-            {routineData.map((routine) => (
-                <div className="routine" key={routine.id}>
-                <h3 className="routine-heading">{routine.name}</h3>
-                <ul className="routine-steps" onClick={() => onSelectRoutine(routine)}>
-                    {routine.steps.map((step) => ( //nested map >:D
-                        <li key={step.id}>{step.text} 
-                        <span className="duration">{step.duration}m</span>
-                        </li>
-                    ))}
-                </ul>
-                </div>
-            ))}    
+                {routineData.map((routine) => (
+                    <RoutineCard key={routine.id} routine={routine} onSelect={onSelectRoutine} />
+                ))}    
             </div>
         </section>
     )

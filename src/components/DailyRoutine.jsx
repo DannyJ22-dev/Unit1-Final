@@ -49,29 +49,37 @@ export default function DailyRoutine({routine, setRoutine}){
         return(
             <section className="daily-routine">
                 <h2>Edit Mode</h2>
-                <ul className="edit-mode">
-                    {routine.steps.map((step) => (
-                        <li key={step.id}>
-                            <input className="edit-text" value={step.text} onChange={(event) => editText(step.id, "text", event.target.value)}/>
-                            <input className="edit-duration" type="number" min="1" max="180" value={step.duration}
-                            onChange={(event) => editText(step.id, "duration", Number(event.target.value))}
-                            />
-                            <button onClick={() => deleteStep(step.id)}>Delete</button>
-                            {validateStep(step) && <p className="error">{validateStep(step)}</p>}
-                        </li>
-                    ))}
-                </ul>
-                <button onClick={addStep}>Add step</button>
-                <button className="done-button" disabled={hasError} onClick={() => setEditMode(false)}>done</button>
+                    <form onSubmit={handleSubmit}>
+                    <ul className="edit-mode">
+                        <label htmlFor="routine-name">Routine name</label>
+                        <input id="routine-name" value={routine.name}
+                            onChange={(event) => setRoutine({ ...routine, name: event.target.value })}
+                        />
+                        {routine.steps.map((step) => (
+                            <li key={step.id}>
+                                <input className="edit-text" value={step.text} 
+                                onChange={(event) => editText(step.id, "text", event.target.value)}/>
+                                <input className="edit-duration" type="number" min="1" max="180" value={step.duration}
+                                onChange={(event) => editText(step.id, "duration", Number(event.target.value))}
+                                />
+                                <button type="button" onClick={() => deleteStep(step.id)}>Delete</button>
+                                {validateStep(step) && <p className="error">{validateStep(step)}</p>}
+                            </li>
+                        ))}
+                    </ul>
+                    <button onClick={addStep}>Add step</button>
+                    <button className="done-button" disabled={hasError} >done</button>
+                    </form>
             </section>
         )
+    }
+    function handleSubmit(event) {
+        event.preventDefault();   // stop the page from reloading
+        setEditMode(false);
     }
     // this routine finished check needed to go here, otherwise it would trigger during edit mode.
     const doneCount = routine.steps.filter((step) => checked.includes(step.id)).length;
     const allDone = routine.steps.length > 0 && doneCount === routine.steps.length;
-    //if (allDone) {
-      //  return <h2 className="finished">Routine Finished!</h2>;
-    //}
     return(
         <section className="daily-routine">
             <h2>{routine.name}</h2>
@@ -86,6 +94,7 @@ export default function DailyRoutine({routine, setRoutine}){
                 </ul>
             </div>
             <h3>{doneCount} of {routine.steps.length} steps completed</h3>
+            {allDone && <p className="finished">Routine complete! 🎉</p>}
             <button className="edit-button" onClick={() => setEditMode(true)}>Edit</button>
         </section>
     )
