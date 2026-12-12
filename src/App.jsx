@@ -3,19 +3,19 @@ import { Route, Routes, NavLink, useNavigate } from 'react-router';
 import './App.css'
 import Templates from './components/Templates'
 import DailyRoutine from './components/DailyRoutine';
+import About from './components/About';
 
 
 function App() {
 //component to display
 //const [page, setPage] = useState("templates"); old page swapping code
 const [routine, setRoutine] = useState(null);
-const navigate = useNavigate;
+const navigate = useNavigate();
 
 function handleSelectRoutine(selectedRoutine){
   setRoutine(selectedRoutine);
-  <NavLink to="/"/>
+  navigate("/routine");
 }
-//still need to add about page
 
   return (
     <>
@@ -37,7 +37,7 @@ function handleSelectRoutine(selectedRoutine){
       </main>
 
       <footer>
-        ©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final"></a>
+        ©️ 2026 Danny Jensen <a href="https://github.com/DannyJ22-dev/Unit1-Final" target="blank">Link to github</a>
       </footer>
     </>
   )

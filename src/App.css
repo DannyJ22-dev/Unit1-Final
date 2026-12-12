@@ -1,10 +1,33 @@
 /* set color variables here */
 :root {
-
+  --page-bg: #f3f0e8;
+  --card-bg: #b0b9a8;
+  --item-bg: #ffffff;
+  --text: #5e5e5e;
+  --accent: #dcb482;     
+  --accent-dark: #c09e85;
+  --header-bg: #dfcaba;
+  --header-text: #5e5e5e;
 }
 
 * {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--header-bg);
+  color: var(--header-text);
 }
 
 .templates {
@@ -75,7 +98,6 @@
   background: var(--item-bg);
 }
 
-/*adding a checkbox */
 .routine-steps li::before {
   content: "";
   flex-shrink: 0;

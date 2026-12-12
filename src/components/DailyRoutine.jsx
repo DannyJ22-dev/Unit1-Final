@@ -19,6 +19,9 @@ export default function DailyRoutine({routine, setRoutine}){
             steps: routine.steps.filter((step) => step.id !== idToDelete),
         });
     }
+    if (!routine) {
+        return <p>Pick a routine from the Templates page first.</p>;
+    }
     function addStep(){
         setRoutine({
             ...routine,                     //Date.now() gives a unique ID
