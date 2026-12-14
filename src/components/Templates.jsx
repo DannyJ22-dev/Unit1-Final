@@ -1,7 +1,7 @@
 import RoutineCard from "./RoutineCard"
 
 export default function Templates({onSelectRoutine}){
-    //js data for different templates.
+    //js data for different routines
     const routineData = [
         {
             id: 1, 
