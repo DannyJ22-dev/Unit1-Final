@@ -2,7 +2,7 @@ import { useState } from "react";
 
 export default function DailyRoutine({routine, setRoutine}){
     //state vars 
-    const [checked, setChecked] = useState([]); //when presenting, explain techincal challenges of wanting this to be a boolean logically, but actually needed to be an array.
+    const [checked, setChecked] = useState([]); 
     const [editMode, setEditMode] = useState(false);
 
     function logStep(idToLog){
